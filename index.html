@@ -2,54 +2,98 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Резюме - Северин Марущак</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="page">
+        <header class="top-bar">
+            <h1>Северин Марущак</h1>
+            <label class="theme-switch" for="theme-toggle">
+                <input type="checkbox" id="theme-toggle" aria-label="Перемикання денного та нічного режиму">
+                <span>Тема</span>
+            </label>
+        </header>
 
-    <h1>Северин Марущак</h1>
-    
-    <h2>Контактна інформація</h2>
-    <ul>
-        <li><strong>Телефон:</strong> +380636612324</li>
-        <li><strong>Email:</strong> marushchak.seweryn06@gmail.com</li>
-        <li><strong>Місто:</strong> Львів, Україна</li>
-    </ul>
+        <h2>Контактна інформація</h2>
+        <ul>
+            <li><strong>Телефон:</strong> +380636612324</li>
+            <li><strong>Email:</strong> marushchak.seweryn06@gmail.com</li>
+            <li><strong>Місто:</strong> Львів, Україна</li>
+        </ul>
 
-    <hr>
+        <hr>
 
-    <h2>Мета</h2>
-    <p>Отримати позицію Trainee/Junior Python Developer для застосування та поглиблення навичок бекенд-розробки, створення надійних архітектур та професійного зростання у цій сфері.</p>
+        <h2>Мета</h2>
+        <p>Отримати позицію Trainee/Junior Python Developer для застосування та поглиблення навичок бекенд-розробки, створення надійних архітектур та професійного зростання у цій сфері.</p>
 
-    <h2>Досвід роботи</h2>
-    <h3>Freelance — Python Developer</h3>
-    <p><em>2024 - Теперішній час</em></p>
-    <ul>
-        <li>Розробка E-commerce Order Bot для автоматизації процесів замовлень.</li>
-        <li>Створення Crypto Listing Monitor для відстеження нових токенів.</li>
-        <li>Розробка Mass Mailing System для ефективних розсилок.</li>
-    </ul>
+        <h2>Досвід роботи</h2>
+        <h3>Freelance — Python Developer</h3>
+        <p><em>2024 - Теперішній час</em></p>
+        <ul>
+            <li>Розробка E-commerce Order Bot для автоматизації процесів замовлень.</li>
+            <li>Створення Crypto Listing Monitor для відстеження нових токенів.</li>
+            <li>Розробка Mass Mailing System для ефективних розсилок.</li>
+        </ul>
 
-    <h2>Власні проєкти</h2>
-    <ul>
-        <li><strong>Smart ETL Service</strong></li>
-        <li><strong>Web Scraper System</strong></li>
-        <li><strong>Power Outage Notification Bot</strong></li>
-        <li><strong>Self-Hosted Home Server Lab</strong></li>
-    </ul>
+        <h2>Власні проєкти</h2>
+        <ul>
+            <li><strong>Smart ETL Service</strong></li>
+            <li><strong>Web Scraper System</strong></li>
+            <li><strong>Power Outage Notification Bot</strong></li>
+            <li><strong>Self-Hosted Home Server Lab</strong></li>
+        </ul>
 
-    <h2>Освіта</h2>
-    <h3>Національний університет «Львівська політехніка»</h3>
-    <p>Спеціальність: Кібербезпека (Студент)</p>
+        <h2>Освіта</h2>
+        <h3>Національний університет «Львівська політехніка»</h3>
+        <p>Спеціальність: Кібербезпека (Студент)</p>
 
-    <h2>Ключові навички</h2>
-    <ol>
-        <li><strong>Мови програмування:</strong> Python (Strong Junior)</li>
-        <li><strong>Фреймворки та бібліотеки:</strong> FastAPI, Django, Aiogram</li>
-        <li><strong>Бази даних:</strong> PostgreSQL, MySQL, Redis</li>
-        <li><strong>Інфраструктура та ОС:</strong> Docker, Linux (Ubuntu)</li>
-        <li><strong>Мови:</strong> Англійська (Pre-Intermediate — технічне читання та письмо)</li>
-    </ol>
+        <h2>Ключові навички</h2>
+        <ol>
+            <li><strong>Мови програмування:</strong> Python (Strong Junior)</li>
+            <li><strong>Фреймворки та бібліотеки:</strong> FastAPI, Django, Aiogram</li>
+            <li><strong>Бази даних:</strong> PostgreSQL, MySQL, Redis</li>
+            <li><strong>Інфраструктура та ОС:</strong> Docker, Linux (Ubuntu)</li>
+            <li><strong>Мови:</strong> Англійська (Pre-Intermediate — технічне читання та письмо)</li>
+        </ol>
+
+        <section>
+            <h2>Коментарі попередніх роботодавців</h2>
+            <ul id="comments-list">
+                <li>Завантаження коментарів...</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <h2>Дані з localStorage</h2>
+        <ul id="storage-info"></ul>
+    </footer>
+
+    <div id="feedback-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content">
+            <button type="button" id="close-feedback-modal" class="close-modal" aria-label="Закрити">×</button>
+            <h2>Форма зворотного зв'язку</h2>
+            <form id="feedback-form" action="https://formspree.io/f/mzdayypb" method="POST">
+                <label for="name">Ім'я</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Номер телефону</label>
+                <input type="tel" id="phone" name="phone" required>
+
+                <label for="message">Повідомлення</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <button type="submit">Відправити</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 
 </body>
 </html>

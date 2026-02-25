@@ -1,29 +1,31 @@
 :root {
-    --bg: #eef3ff;
-    --bg-gradient: radial-gradient(circle at 10% 10%, #f9fbff 0%, #e7efff 45%, #dce6ff 100%);
-    --card-bg: #ffffff;
-    --text: #1f2430;
-    --accent: #356dff;
-    --secondary: #6a4dff;
-    --line: #d9e2fb;
-    --strong: #0f172a;
-    --muted: #5a6f99;
-    --shadow: 0 18px 45px rgba(32, 58, 120, 0.16);
-    --shadow-soft: 0 10px 25px rgba(26, 52, 116, 0.1);
+    --bg: #f4f6ff;
+    --bg-gradient: radial-gradient(circle at 0% 0%, #ffffff 0%, #eef2ff 42%, #e3e9ff 100%);
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --text: #121a2a;
+    --accent: #4d7dff;
+    --secondary: #8f6bff;
+    --line: rgba(132, 159, 226, 0.35);
+    --strong: #0b1324;
+    --muted: #5f6f96;
+    --shadow: 0 30px 60px rgba(63, 85, 157, 0.2);
+    --shadow-soft: 0 14px 28px rgba(70, 98, 177, 0.15);
+    --chip-bg: rgba(255, 255, 255, 0.55);
 }
 
 html[data-theme="night"] {
-    --bg: #0c1220;
-    --bg-gradient: radial-gradient(circle at 15% 5%, #17233f 0%, #111c33 45%, #0b1324 100%);
-    --card-bg: #141c2f;
-    --text: #dbe6ff;
+    --bg: #070d19;
+    --bg-gradient: radial-gradient(circle at 20% 0%, #1a2846 0%, #0f182e 42%, #060b16 100%);
+    --card-bg: rgba(14, 22, 40, 0.78);
+    --text: #dce7ff;
     --accent: #7fb0ff;
-    --secondary: #b89cff;
-    --line: #2a3658;
+    --secondary: #c09dff;
+    --line: rgba(143, 169, 231, 0.22);
     --strong: #ffffff;
-    --muted: #9eb3df;
-    --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
-    --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
+    --muted: #9eb4df;
+    --shadow: 0 30px 65px rgba(0, 0, 0, 0.5);
+    --shadow-soft: 0 16px 30px rgba(0, 0, 0, 0.35);
+    --chip-bg: rgba(21, 32, 57, 0.75);
 }
 
 * {
@@ -32,16 +34,45 @@ html[data-theme="night"] {
 
 body {
     margin: 0;
-    padding: 24px 16px;
+    padding: 24px 18px 40px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     color: var(--text);
     background: var(--bg-gradient);
-    transition: background 0.45s ease, color 0.35s ease;
+    transition: background 0.45s ease, color 0.35s ease, opacity 0.35s ease;
+    position: relative;
+    overflow-x: hidden;
 }
 
 body.theme-transitioning {
     animation: themeFadeFallback 0.42s ease;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 35vw;
+    height: 35vw;
+    min-width: 280px;
+    min-height: 280px;
+    border-radius: 50%;
+    filter: blur(55px);
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+body::before {
+    top: -110px;
+    left: -90px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--secondary) 70%, transparent), transparent 70%);
+}
+
+body::after {
+    bottom: -130px;
+    right: -90px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 75%, transparent), transparent 72%);
 }
 
 :root {
@@ -64,24 +95,25 @@ body.theme-transitioning {
 
 .page,
 footer {
-    max-width: 900px;
+    max-width: 980px;
     margin: 0 auto;
-    background-color: var(--card-bg);
-    border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-    border-radius: 18px;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--card-bg) 90%, transparent), color-mix(in srgb, var(--card-bg) 70%, transparent));
+    border: 1px solid var(--line);
+    border-radius: 24px;
     box-shadow: var(--shadow);
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(14px);
     transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .page {
-    padding: 34px;
+    padding: 38px;
     animation: fadeSlide 0.7s ease both;
+    position: relative;
 }
 
 footer {
-    margin-top: 22px;
-    padding: 24px 30px;
+    margin-top: 24px;
+    padding: 24px 32px;
     animation: fadeSlide 0.9s ease both;
 }
 
@@ -99,43 +131,45 @@ footer {
     gap: 10px;
     color: var(--text);
     font-weight: 700;
-    background: color-mix(in srgb, var(--card-bg) 70%, var(--line));
+    background: var(--chip-bg);
     border: 1px solid var(--line);
     border-radius: 999px;
-    padding: 8px 12px;
+    padding: 7px 11px 7px 9px;
     box-shadow: var(--shadow-soft);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.35s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.35s ease, border-color 0.35s ease;
 }
 
 .theme-switch:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 14px 28px rgba(53, 109, 255, 0.2);
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 0 16px 30px rgba(86, 119, 206, 0.24);
+    border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
 }
 
 .theme-switch span {
-    font-size: 0.93rem;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
     color: var(--muted);
-    letter-spacing: 0.2px;
 }
 
 .theme-switch input {
     appearance: none;
-    width: 58px;
-    height: 30px;
-    background: linear-gradient(135deg, #92b3ff, #5f86ff);
+    width: 60px;
+    height: 32px;
+    background: linear-gradient(135deg, #90afff, #5f85ff);
     border-radius: 999px;
     position: relative;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.18);
-    transition: background 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .theme-switch input::before {
     content: "☾";
     position: absolute;
-    top: 3px;
-    left: 3px;
+    top: 4px;
+    left: 4px;
     width: 22px;
     height: 22px;
     border-radius: 50%;
@@ -159,40 +193,63 @@ footer {
     color: #f48a16;
 }
 
+.theme-switch input:active {
+    transform: scale(0.98);
+}
+
 h1 {
     color: var(--secondary);
-    border-bottom: 2px solid color-mix(in srgb, var(--accent) 72%, transparent);
-    padding-bottom: 15px;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    padding-bottom: 18px;
     margin-top: 0;
-    margin-bottom: 0;
+    margin-bottom: 4px;
     text-wrap: balance;
+    font-size: clamp(2.15rem, 4.4vw, 3.7rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-shadow: 0 10px 24px color-mix(in srgb, var(--secondary) 25%, transparent);
 }
 
 h2 {
     color: var(--accent);
-    margin-top: 35px;
-    margin-bottom: 15px;
+    margin-top: 34px;
+    margin-bottom: 14px;
+    font-size: clamp(1.25rem, 2.3vw, 1.7rem);
+    letter-spacing: -0.01em;
 }
 
 h3 {
     color: var(--secondary);
     margin-bottom: 5px;
-    font-size: 1.1em;
+    font-size: 1.15em;
 }
 
 p {
     margin-bottom: 15px;
-    color: color-mix(in srgb, var(--text) 92%, #ffffff 8%);
+    color: color-mix(in srgb, var(--text) 88%, #ffffff 12%);
 }
 
 ul,
 ol {
-    margin-bottom: 20px;
-    padding-left: 20px;
+    margin-bottom: 18px;
+    padding-left: 0;
+    list-style: none;
 }
 
 li {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--chip-bg) 86%, transparent);
+    border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+li:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+    box-shadow: 0 16px 28px rgba(52, 82, 161, 0.18);
 }
 
 strong {
@@ -201,17 +258,18 @@ strong {
 
 hr {
     border: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--line), transparent);
-    margin: 25px 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 55%, var(--line)), transparent);
+    margin: 30px 0;
+    border-radius: 999px;
 }
 
 #comments-list li,
 #storage-info li {
-    border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
-    background: color-mix(in srgb, var(--card-bg) 82%, var(--line));
+    border: 1px solid color-mix(in srgb, var(--line) 95%, transparent);
+    background: color-mix(in srgb, var(--chip-bg) 88%, transparent);
     border-radius: 12px;
-    padding: 12px 14px;
+    padding: 14px;
     margin-bottom: 12px;
     box-shadow: var(--shadow-soft);
     transform: translateY(0);
@@ -235,7 +293,7 @@ hr {
 .modal {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(4, 8, 16, 0.72);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -249,15 +307,16 @@ hr {
 
 .modal-content {
     width: 100%;
-    max-width: 520px;
-    background: var(--card-bg);
+    max-width: 560px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--card-bg) 95%, transparent), color-mix(in srgb, var(--card-bg) 72%, transparent));
     color: var(--text);
-    border-radius: 16px;
-    padding: 22px;
+    border-radius: 18px;
+    padding: 24px;
     border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
     box-shadow: var(--shadow);
     position: relative;
     animation: modalPop 0.3s ease;
+    backdrop-filter: blur(12px);
 }
 
 .close-modal {
@@ -265,7 +324,7 @@ hr {
     top: 10px;
     right: 10px;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 22px;
     width: 34px;
     height: 34px;
@@ -282,7 +341,7 @@ hr {
 
 form {
     display: grid;
-    gap: 9px;
+    gap: 10px;
 }
 
 input,
@@ -320,13 +379,13 @@ button[type="submit"] {
     cursor: pointer;
     font-weight: 700;
     letter-spacing: 0.2px;
-    box-shadow: 0 10px 20px rgba(53, 109, 255, 0.28);
+    box-shadow: 0 14px 26px rgba(57, 95, 205, 0.34);
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 button[type="submit"]:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 25px rgba(53, 109, 255, 0.35);
+    box-shadow: 0 18px 30px rgba(57, 95, 205, 0.42);
     filter: saturate(1.1);
 }
 
@@ -407,11 +466,11 @@ button[type="submit"]:active {
 @media (max-width: 680px) {
     .page,
     footer {
-        border-radius: 14px;
+        border-radius: 18px;
     }
 
     .page {
-        padding: 22px;
+        padding: 24px;
     }
 
     footer {
@@ -419,7 +478,11 @@ button[type="submit"]:active {
     }
 
     h1 {
-        font-size: 1.7rem;
+        font-size: 2rem;
+    }
+
+    li {
+        padding: 11px 12px;
     }
 }
 

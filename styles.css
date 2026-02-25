@@ -1,0 +1,59 @@
+/* Базові налаштування сторінки */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #e0e0e0;
+    background-color: #121212;
+    max-width: 800px;
+    margin: 40px auto; 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Оформлення заголовків */
+h1 {
+    color: #b388ff; /* Світло-фіолетовий акцент */
+    text-align: center;
+    border-bottom: 2px solid #3498db; /* Синя лінія */
+    padding-bottom: 15px;
+    margin-top: 0;
+}
+
+h2 {
+    color: #82b1ff; /* Блакитний акцент */
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #b388ff;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+
+/* Оформлення тексту та списків */
+p {
+    margin-bottom: 15px;
+}
+
+ul, ol {
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+strong {
+    color: #ffffff;
+}
+
+/* Оформлення горизонтальної лінії */
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #333333;
+    margin: 25px 0;
+}

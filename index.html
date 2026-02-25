@@ -4,72 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Резюме - Северин Марущак</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="page">
-        <header class="top-bar">
-            <h1>Северин Марущак</h1>
-            <label class="theme-switch" for="theme-toggle">
-                <input type="checkbox" id="theme-toggle" aria-label="Перемикання денного та нічного режиму">
-                <span>Тема</span>
-            </label>
+    <div class="site-wrap">
+        <header class="hero panel">
+            <div class="hero-top">
+                <p class="hero-kicker">PYTHON DEVELOPER · PORTFOLIO</p>
+                <label class="theme-switch" for="theme-toggle">
+                    <input type="checkbox" id="theme-toggle" aria-label="Перемикання денного та нічного режиму">
+                    <span>Theme</span>
+                </label>
+            </div>
+            <h1>СЕВЕРИН<br>МАРУЩАК</h1>
+            <p class="hero-description">Trainee/Junior Python Developer з фокусом на бекенд, автоматизацію та надійну інфраструктуру.</p>
         </header>
 
-        <h2>Контактна інформація</h2>
-        <ul>
-            <li><strong>Телефон:</strong> +380636612324</li>
-            <li><strong>Email:</strong> marushchak.seweryn06@gmail.com</li>
-            <li><strong>Місто:</strong> Львів, Україна</li>
-        </ul>
+        <main class="content-grid">
+            <section class="panel">
+                <h2>Контактна інформація</h2>
+                <ul class="clean-list">
+                    <li><strong>Телефон:</strong> +380636612324</li>
+                    <li><strong>Email:</strong> marushchak.seweryn06@gmail.com</li>
+                    <li><strong>Місто:</strong> Львів, Україна</li>
+                </ul>
+            </section>
 
-        <hr>
+            <section class="panel">
+                <h2>Мета</h2>
+                <p>Отримати позицію Trainee/Junior Python Developer для застосування та поглиблення навичок бекенд-розробки, створення надійних архітектур та професійного зростання у цій сфері.</p>
+            </section>
 
-        <h2>Мета</h2>
-        <p>Отримати позицію Trainee/Junior Python Developer для застосування та поглиблення навичок бекенд-розробки, створення надійних архітектур та професійного зростання у цій сфері.</p>
+            <section class="panel">
+                <h2>Досвід роботи</h2>
+                <h3>Freelance — Python Developer</h3>
+                <p class="muted"><em>2024 - Теперішній час</em></p>
+                <ul class="clean-list">
+                    <li>Розробка E-commerce Order Bot для автоматизації процесів замовлень.</li>
+                    <li>Створення Crypto Listing Monitor для відстеження нових токенів.</li>
+                    <li>Розробка Mass Mailing System для ефективних розсилок.</li>
+                </ul>
+            </section>
 
-        <h2>Досвід роботи</h2>
-        <h3>Freelance — Python Developer</h3>
-        <p><em>2024 - Теперішній час</em></p>
-        <ul>
-            <li>Розробка E-commerce Order Bot для автоматизації процесів замовлень.</li>
-            <li>Створення Crypto Listing Monitor для відстеження нових токенів.</li>
-            <li>Розробка Mass Mailing System для ефективних розсилок.</li>
-        </ul>
+            <section class="panel">
+                <h2>Власні проєкти</h2>
+                <ul class="clean-list">
+                    <li><strong>Smart ETL Service</strong></li>
+                    <li><strong>Web Scraper System</strong></li>
+                    <li><strong>Power Outage Notification Bot</strong></li>
+                    <li><strong>Self-Hosted Home Server Lab</strong></li>
+                </ul>
+            </section>
 
-        <h2>Власні проєкти</h2>
-        <ul>
-            <li><strong>Smart ETL Service</strong></li>
-            <li><strong>Web Scraper System</strong></li>
-            <li><strong>Power Outage Notification Bot</strong></li>
-            <li><strong>Self-Hosted Home Server Lab</strong></li>
-        </ul>
+            <section class="panel">
+                <h2>Освіта</h2>
+                <h3>Національний університет «Львівська політехніка»</h3>
+                <p>Спеціальність: Кібербезпека (Студент)</p>
+            </section>
 
-        <h2>Освіта</h2>
-        <h3>Національний університет «Львівська політехніка»</h3>
-        <p>Спеціальність: Кібербезпека (Студент)</p>
+            <section class="panel">
+                <h2>Ключові навички</h2>
+                <ol class="clean-list ordered-list">
+                    <li><strong>Мови програмування:</strong> Python (Strong Junior)</li>
+                    <li><strong>Фреймворки та бібліотеки:</strong> FastAPI, Django, Aiogram</li>
+                    <li><strong>Бази даних:</strong> PostgreSQL, MySQL, Redis</li>
+                    <li><strong>Інфраструктура та ОС:</strong> Docker, Linux (Ubuntu)</li>
+                    <li><strong>Мови:</strong> Англійська (Pre-Intermediate — технічне читання та письмо)</li>
+                </ol>
+            </section>
 
-        <h2>Ключові навички</h2>
-        <ol>
-            <li><strong>Мови програмування:</strong> Python (Strong Junior)</li>
-            <li><strong>Фреймворки та бібліотеки:</strong> FastAPI, Django, Aiogram</li>
-            <li><strong>Бази даних:</strong> PostgreSQL, MySQL, Redis</li>
-            <li><strong>Інфраструктура та ОС:</strong> Docker, Linux (Ubuntu)</li>
-            <li><strong>Мови:</strong> Англійська (Pre-Intermediate — технічне читання та письмо)</li>
-        </ol>
+            <section class="panel comments-panel">
+                <h2>Коментарі попередніх роботодавців</h2>
+                <ul id="comments-list" class="dynamic-list">
+                    <li>Завантаження коментарів...</li>
+                </ul>
+            </section>
+        </main>
 
-        <section>
-            <h2>Коментарі попередніх роботодавців</h2>
-            <ul id="comments-list">
-                <li>Завантаження коментарів...</li>
-            </ul>
-        </section>
+        <footer class="panel footer-panel">
+            <h2>Дані з localStorage</h2>
+            <ul id="storage-info" class="dynamic-list"></ul>
+        </footer>
     </div>
-
-    <footer>
-        <h2>Дані з localStorage</h2>
-        <ul id="storage-info"></ul>
-    </footer>
 
     <div id="feedback-modal" class="modal hidden" aria-hidden="true">
         <div class="modal-content">

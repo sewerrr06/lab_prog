@@ -1,0 +1,23 @@
+{
+  "name": "lab6-variant7",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Лаб. №6 варіант 7: Koa + Nodemailer (Mailjet SMTP). Тунель: cloudflared tunnel --url http://localhost:3000",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "tunnel": "cloudflared tunnel --url http://localhost:3000"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@koa/bodyparser": "^5.1.2",
+    "@koa/router": "^15.5.0",
+    "dotenv": "^16.4.5",
+    "koa": "^2.15.3",
+    "koa-static": "^5.0.0",
+    "nodemailer": "^6.9.16"
+  }
+}

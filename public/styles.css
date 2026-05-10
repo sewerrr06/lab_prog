@@ -352,6 +352,25 @@ button[type="submit"] {
     cursor: pointer;
 }
 
+.feedback-status {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.feedback-status:not([hidden]) {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
+}
+
+.feedback-status a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
 @keyframes themeFadeOut {
     from {
         opacity: 1;

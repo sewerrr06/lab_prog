@@ -8,6 +8,8 @@ const storageInfoList = document.getElementById("storage-info");
 const themeToggle = document.getElementById("theme-toggle");
 const feedbackModal = document.getElementById("feedback-modal");
 const closeFeedbackModalButton = document.getElementById("close-feedback-modal");
+const feedbackForm = document.getElementById("feedback-form");
+const feedbackStatus = document.getElementById("feedback-status");
 
 function getAutoThemeByTime() {
     const hour = new Date().getHours();
@@ -204,12 +206,85 @@ function setupFeedbackModal() {
     }
 }
 
+function setupFeedbackForm() {
+    if (!feedbackForm || !feedbackStatus) {
+        return;
+    }
+
+    feedbackForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        feedbackStatus.hidden = true;
+
+        const payload = {
+            name: feedbackForm.elements.name.value.trim(),
+            email: feedbackForm.elements.email.value.trim(),
+            subject: feedbackForm.elements.subject.value.trim(),
+            message: feedbackForm.elements.message.value.trim()
+        };
+
+        const submitBtn = feedbackForm.querySelector('button[type="submit"]');
+        const prevDisabled = submitBtn.disabled;
+        submitBtn.disabled = true;
+
+        try {
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            let data = {};
+            try {
+                data = await response.json();
+            } catch {
+                data = {};
+            }
+
+            if (!response.ok) {
+                const msg = Array.isArray(data.errors)
+                    ? data.errors.join(" ")
+                    : "Не вдалося надіслати повідомлення.";
+                feedbackStatus.textContent = msg;
+                feedbackStatus.hidden = false;
+                return;
+            }
+
+            feedbackStatus.replaceChildren();
+            const okLine = document.createElement("span");
+            okLine.textContent =
+                data.mailBackend === "ethereal"
+                    ? "Повідомлення прийнято (тестовий режим Ethereal — лист не на реальну скриньку)."
+                    : "Повідомлення надіслано. Дякуємо!";
+            feedbackStatus.appendChild(okLine);
+
+            if (data.previewUrl) {
+                feedbackStatus.appendChild(document.createElement("br"));
+                const link = document.createElement("a");
+                link.href = data.previewUrl;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "Відкрити перегляд листа";
+                feedbackStatus.appendChild(link);
+            }
+
+            feedbackStatus.hidden = false;
+            feedbackForm.reset();
+        } catch {
+            feedbackStatus.textContent = "Мережева помилка. Перевірте з'єднання.";
+            feedbackStatus.hidden = false;
+        } finally {
+            submitBtn.disabled = prevDisabled;
+        }
+    });
+}
+
 function init() {
     setupTheme();
     saveSystemInfoToLocalStorage();
     renderLocalStorageInfo();
     loadComments();
     setupFeedbackModal();
+    setupFeedbackForm();
 }
 
 init();

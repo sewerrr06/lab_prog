@@ -94,18 +94,20 @@
         <div class="modal-content">
             <button type="button" id="close-feedback-modal" class="close-modal" aria-label="Закрити">×</button>
             <h2>Форма зворотного зв'язку</h2>
-            <form id="feedback-form" action="https://formspree.io/f/mzdayypb" method="POST">
+            <form id="feedback-form" novalidate>
                 <label for="name">Ім'я</label>
-                <input type="text" id="name" name="name" required>
+                <input type="text" id="name" name="name" required maxlength="200" autocomplete="name">
 
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" required maxlength="254" autocomplete="email">
 
-                <label for="phone">Номер телефону</label>
-                <input type="tel" id="phone" name="phone" required>
+                <label for="subject">Тема</label>
+                <input type="text" id="subject" name="subject" required maxlength="200" autocomplete="off">
 
                 <label for="message">Повідомлення</label>
-                <textarea id="message" name="message" rows="4" required></textarea>
+                <textarea id="message" name="message" rows="4" required maxlength="8000"></textarea>
+
+                <p id="feedback-status" class="feedback-status" role="status" hidden></p>
 
                 <button type="submit">Відправити</button>
             </form>
